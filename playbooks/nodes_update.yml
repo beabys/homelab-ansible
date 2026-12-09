@@ -1,19 +1,24 @@
 ---
-- name: Build dynamic inventory from vars/secrets.yml
+- name: Build dynamic inventory from secrets file
   hosts: localhost
   gather_facts: false
-  vars_files:
-    - ../vars/secrets.yml
+  vars:
+    secrets_file: "../vars/secrets.yml"
+    secrets_path: "{{ (secrets_file | expanduser) if secrets_file.startswith('/') or secrets_file.startswith('~') else ((playbook_dir + '/' + secrets_file) | expanduser) }}"
   tasks:
-    - name: Ensure secrets file is present
+    - name: Check if secrets file exists
       stat:
-        path: "{{ playbook_dir }}/../vars/secrets.yml"
+        path: "{{ secrets_path }}"
       register: secrets_stat
-      failed_when: secrets_stat.stat.exists == false
+
+    - name: Fail if secrets file is missing
+      fail:
+        msg: "Secrets file not found: {{ secrets_path }}"
+      when: not secrets_stat.stat.exists
 
     - name: Load secrets explicitly
       include_vars:
-        file: "{{ playbook_dir }}/../vars/secrets.yml"
+        file: "{{ secrets_path }}"
 
     - name: Add managed hosts (private_key)
       add_host:

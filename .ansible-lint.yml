@@ -6,7 +6,7 @@ skip_list: []
 
 exclude_paths:
   - .git
-  - vars/secrets.yml
+  - vars/secrets*.yml
 
 # Warn on rules instead of failing where appropriate
 verbosity: 0
