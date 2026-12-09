@@ -1,13 +1,11 @@
 # Ignore secrets
-vars/secrets.yml
+vars/secrets*.yml
 vars/lxc_containers.yml
 
 # Python/IDE/etc common ignores
 .pytest_cache/
 __pycache__/
 .vscode/
-# Sensitive variable file
-vars/secrets.yml
 
 # Ansible and local
 *.retry
@@ -19,3 +17,4 @@ vars/secrets.yml
 
 # ansible
 .ansible/
+.opencode/
